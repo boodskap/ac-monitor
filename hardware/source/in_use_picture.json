@@ -1,0 +1,118 @@
+{
+ "model": "in_use.json",
+ "out": "images",
+ "hide": [
+  "lid"
+ ],
+ "looks": {
+  "ac_unit": "fridge",
+  "flap": "pvc",
+  "cables": "dark",
+  "case": "white",
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "clip_*": "teal",
+  "probe_*": "steel"
+ },
+ "cutaway": {
+  "cut": [
+   "case",
+   "pack"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -20.5,
+   "remove": "-"
+  },
+  "view": [
+   0.12,
+   -1,
+   0.2
+  ],
+  "scene": [
+   {
+    "name": "wall",
+    "box": [
+     320,
+     6,
+     325
+    ],
+    "at": [
+     135,
+     3,
+     122
+    ],
+    "look": "wall"
+   },
+   {
+    "name": "contact",
+    "box": [
+     28,
+     8,
+     14
+    ],
+    "at": [
+     115,
+     -189,
+     86
+    ],
+    "look": "cream"
+   },
+   {
+    "name": "magnet",
+    "cylinder": [
+     4,
+     3
+    ],
+    "axis": "z",
+    "at": [
+     115,
+     -229,
+     12.5
+    ],
+    "look": "steel"
+   }
+  ],
+  "labels": {
+   "probe_1": [
+    "Air-in probe",
+    "feels the room's air"
+   ],
+   "probe_2": [
+    "Air-out probe",
+    "feels the cooled air"
+   ],
+   "ac_unit": [
+    "Air conditioner",
+    "no wires connected to it"
+   ],
+   "contact": [
+    "Flap contact",
+    "shows that the AC runs"
+   ],
+   "magnet": [
+    "Small magnet",
+    "on the flap"
+   ],
+   "cell": [
+    "LiPo battery",
+    "snaps out with its pack"
+   ],
+   "charger": [
+    "USB-C charger",
+    "in the battery pack"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the readings"
+   ],
+   "cables": [
+    "Cables",
+    "a loop lets water drip off"
+   ]
+  }
+ }
+}

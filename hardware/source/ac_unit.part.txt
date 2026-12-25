@@ -1,0 +1,18 @@
+partdown 3
+part "End of an air conditioner" {
+  // rough: only for the picture. The right-hand end of a split AC's indoor unit, not a real make.
+  material "ABS"
+  color "#eef0f1"
+  param wide = 150 mm in 100..400 mm "Width shown"
+  sketch side_view on yz {
+    outline = polygon([[0, 0], [-150 mm, 0], [-185 mm, 14 mm], [-185 mm, 250 mm], [0, 250 mm]], corner: [2 mm, 18 mm, 12 mm, 45 mm, 2 mm])
+  }
+  body = extrude(side_view, wide)
+  // Grille that the air goes in through
+  sketch grille_plan on xy(250 mm) { bars = repeat(rect(5 mm, 115 mm, corner: 2 mm), at: row(from: [12 mm, -72 mm], to: [wide - 18 mm, -72 mm], count: 13)) }
+  grille = cut(grille_plan, depth: 8 mm)
+  // Outlet, open at the left where the picture ends
+  sketch outlet_plan on xz(185 mm) { slot = rect(wide - 14 mm, 56 mm, center: [wide / 2 - 7 mm, 50 mm]) }
+  outlet = cut(outlet_plan, depth: 95 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

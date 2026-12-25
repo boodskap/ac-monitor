@@ -49,6 +49,18 @@ The contact is a small magnetic switch at the flap that opens when the AC starts
 | No cooling at all | Warns | **Cannot tell it from an AC that is off** |
 | "Running" ends | A minute after the flap closes | Up to 20 minutes after the air has warmed up |
 
+## How it fits together
+
+On the wall beside a split AC, with the lid and the front of the battery pack taken away:
+
+![Cutaway: the open monitor on the wall beside a split AC, with one probe on top where air goes in, one in the outlet where cooled air comes out, and a magnetic contact at the flap](docs/images/cutaway.png)
+
+Every part, taken apart:
+
+![Exploded view: lid, battery pack shell, charger board, battery, pack cover, radio board, case, two probes and two probe clips](docs/images/exploded.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified.
+
 ## Parts and cost
 
 About **₹2,500** for one monitor, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
@@ -252,7 +264,7 @@ This list is a start and not legal advice. A test laboratory can say what applie
 |---|---|
 | [`firmware/ac_monitor`](firmware/ac_monitor) | The program. `ac_monitor.ino` and `ac_logic.h` are about air conditioners. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its pictures in `source` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

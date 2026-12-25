@@ -1,0 +1,79 @@
+{
+ "model": "model.json",
+ "out": "images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "clip_*": "teal",
+  "probe_*": "steel"
+ },
+ "exploded": {
+  "rows": [
+   [
+    "pack",
+    "lid"
+   ],
+   [
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "radio",
+   "case",
+   [
+    "probe_1",
+    "probe_2"
+   ],
+   [
+    "clip_1",
+    "clip_2"
+   ]
+  ],
+  "labels": {
+   "pack": [
+    "Battery pack shell",
+    "printed"
+   ],
+   "lid": [
+    "Lid",
+    "printed"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh, protected",
+    "r"
+   ],
+   "charger": [
+    "USB-C charger board",
+    "TP4056, with protection"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "case": [
+    "Case",
+    "printed, on the wall"
+   ],
+   "probe_1": [
+    "Air-in probe",
+    "DS18B20, on D0"
+   ],
+   "probe_2": [
+    "Air-out probe",
+    "DS18B20, on D6"
+   ],
+   "clip_1": [
+    "Probe clips",
+    "printed, 2 needed"
+   ]
+  }
+ }
+}

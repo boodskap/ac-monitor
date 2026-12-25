@@ -1,0 +1,9 @@
+partdown 3
+part "Air flap" {
+  // rough: only for the picture
+  material "ABS"
+  color "#d5dade"
+  sketch side_view on yz { flap = stroke([[-184 mm, 24 mm], [-237 mm, 6 mm]], width: 3 mm) }
+  flap = extrude(side_view, 134 mm)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
