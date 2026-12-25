@@ -103,13 +103,20 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 | Battery pack +, − | XIAO BAT+, BAT− pads |
 | Both probes, red | 3V3 |
 | Both probes, black | GND |
-| Air-in probe, yellow | D0 |
+| Air-in probe, yellow | D0, on the XIAO itself (see below) |
 | Air-out probe, yellow | D6 |
 | 4.7 kΩ resistors | One between D0 and 3V3, one between D6 and 3V3 |
 | Flap contact, one wire | D7 through 1 kΩ |
 | Flap contact, other wire | GND |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. The contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter.
+**Cut one pin before you join the two boards.** By Seeed's board files, the radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND. The probe can work with the resistor, but pressing the button would cut off its reading.
+
+1. Solder the battery lead to the BAT pads under the XIAO, because the radio board covers them later.
+2. Cut the XIAO's D0 pin flush with its black strip, so that it can't enter the radio board. D0 is the first pin on the left with the XIAO's USB socket at the top.
+3. Plug the boards together. With no battery, no USB and nothing else on D0, measure between D0 on the XIAO and 3V3. If the meter shows about 10 kΩ, the pin still touches the radio board.
+4. Solder the air-in probe's yellow wire and its 4.7 kΩ resistor to D0 on the XIAO itself. Then do the rest of the wiring.
+
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter.
 
 ## Loading the firmware
 
@@ -134,7 +141,7 @@ First load the firmware and try everything on the table. Keep the flap contact's
 1. Mark the cable of the air-out probe with tape at both ends.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Bring the cables in through the three holes. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
-4. Solder everything as in the wiring diagram, insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+4. Solder everything as in the wiring diagram, with the XIAO's D0 pin [cut and checked](#wiring), insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Press each probe into its clip. Lead a cable tie through the window below the probe and over it, and pull it tight.
