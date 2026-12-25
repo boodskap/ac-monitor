@@ -75,9 +75,12 @@ About **₹2,500** for one monitor, before delivery. Prices were on Indian shops
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | 2 resistors of 4.7 kΩ and one of 1 kΩ | 5 (est.) |
-| M2.5 × 8 mm screws: 3 pan head, 4 countersunk | 30 (est.) |
+| M2.5 × 8 mm screws: 3 pan head for the pack, 4 countersunk for the lid | 30 (est.) |
+| Wall screws with plugs, unless you use tape: two of 4 mm with a pan head, two of 3.5 mm countersunk | 20 (est.) |
 | About 70 g of PETG or ASA filament | 80 (est.) |
 | Wire, heat-shrink tube, mounting tape, cable ties 2.5 mm wide, epoxy | 170 (est.) |
+
+These prices are for the hand-wired version. The [circuit board](#circuit-board), its parts and three M2 × 5 mm screws are extra, and we have no quote for them.
 
 ## Printing
 
@@ -95,6 +98,8 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 [`ac_monitor_plate.3mf`](hardware/ac_monitor_plate.3mf) holds all the parts together, and [`ac_monitor.step`](hardware/ac_monitor.step) is for changing them in a CAD program.
 
 ## Wiring
+
+This is the wiring by hand. The [circuit board](#circuit-board) below is the other way to build it.
 
 ![Wiring diagram with every part named](docs/images/wiring.png)
 
@@ -117,6 +122,39 @@ Use PETG or ASA with 4 walls and 0.2 mm layers. Nothing needs supports, and the 
 4. Solder the air-in probe's yellow wire and its 4.7 kΩ resistor to D0 on the XIAO itself. Then do the rest of the wiring.
 
 The radio board uses D1 to D5 and D8 to D10, so leave those free. The contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter.
+
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above. The radio boards are the same bought ones, and the program does not change.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. The height of the radio board's sockets and the thickness of both radio boards are our estimates, so measure your kit first.
+
+It carries the three resistors of the hand wiring, two capacitors for the radio, and a transistor (AO3401A) that is meant to protect the XIAO if the battery is connected the wrong way round. Pin D0 is not joined to the radio board there, so no pin has to be cut. No mains voltage goes on this board.
+
+**To order it**, send [`ac_monitor_gerbers.zip`](hardware/pcb/fabrication/ac_monitor_gerbers.zip) to a board maker: 2 layers, 1.6 mm thick, lead-free finish. The [parts list](hardware/pcb/fabrication/ac_monitor_parts_list.csv) has no shop part numbers, because we could not check them. The [schematic](hardware/pcb/fabrication/ac_monitor_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/ac_monitor_assembly_drawing.pdf) and the KiCad 9 project are in [`hardware/pcb`](hardware/pcb).
+
+| Plug | Type | What goes in |
+|---|---|---|
+| BATTERY | JST PH, 2 pins | The spring contacts in the case. Mind + and − |
+| AIR IN | JST XH, 3 pins | Probe for the air going in: red to 3V, yellow to D, black to G |
+| AIR OUT | JST XH, 3 pins | Probe for the air coming out, wired the same way |
+| FLAP | JST XH, 2 pins | Flap contact, either way round. Optional |
+
+The two probes have the same plug, so mark the air-out cable and its plug with tape.
+
+1. Solder the small parts, or have the board maker do it. Then solder the sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on with these wires through the two inner holes, + to + and − to −. Check that they touch nothing else, solder the 14 pins and then the two wires, and cut them to 2 mm or less.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Before the battery comes near: check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and [load the program](#loading-the-firmware). Do this before the board goes into the case, because the USB socket then faces the wall of the case.
+6. Lead the cables through the case's holes, tie them, and only then fit their plugs.
+7. If you mount the case with screws, put all four into the wall now: the board covers two of them. Then fasten the board on its three posts with M2 × 5 mm screws. **Longer ones can come through the floor.**
+8. Finish all soldering before the battery cell goes into the pack. Check the polarity at the BATTERY plug with a meter, and plug it in without USB.
 
 ## Loading the firmware
 
@@ -141,7 +179,7 @@ First load the firmware and try everything on the table. Keep the flap contact's
 1. Mark the cable of the air-out probe with tape at both ends.
 2. Glue the spring half of the contacts into the case's tower, with its wires led out through the opening.
 3. Bring the cables in through the three holes. Put a cable tie round each one just inside the wall, so that it cannot be pulled out.
-4. Solder everything as in the wiring diagram, with the XIAO's D0 pin [cut and checked](#wiring), insulate every joint, and stick in the radio. Keep the antenna flat along a side wall. Screw on the lid.
+4. Solder everything as in the wiring diagram, with the XIAO's D0 pin [cut and checked](#wiring), insulate every joint, and stick in the radio, or fit the [circuit board](#circuit-board) instead. If you mount the case with screws, put the two at the ends of this bay into the wall first. Keep the antenna flat along a side wall. Screw on the lid.
 5. Wire the pack: cell red to B+, black to B−, OUT+ and OUT− to the flat half of the contacts. Keep the cell's bare wires apart all the time, and do not solder onto the cell itself.
 6. **Before you glue the pack's contacts, check with a meter that plus meets plus, and that the magnets attract.** Let this half find its place on the other one, and then glue it. Screw on the pack's cover.
 7. Press each probe into its clip. Lead a cable tie through the window below the probe and over it, and pull it tight.
@@ -160,7 +198,7 @@ First load the firmware and try everything on the table. Keep the flap contact's
 1. **Air in.** Tie the clip to the bars of the intake grille, on top of a split AC. Leave the front panel free to open, so that the filters can still be cleaned.
 2. **Air out.** Tape the marked clip to a clean, dry face near the end of the outlet, with the probe lying along the flap. It has to be in the cold air and well in front of the fan. Nothing may reach the fan, even if the tape comes off: pull gently at the clip, and tie its cable to something outside the outlet as well.
 3. **Flap contact.** Tape its wired half to the body and the small magnet to the flap, so that they are close when the flap is shut. Check with a meter that the contact closes there and opens as the flap opens. The contact's own magnet is heavy for the flap's little motor. If the cable is short, lengthen it.
-4. **The monitor.** Mount it on the wall beside the AC, never below it, where water may drip. Turn it so that the letters on the lid read upright. The cables then leave downward: let them hang in a loop, so that water drips off instead of running into the case.
+4. **The monitor.** Hold it with strong tape over its whole back, or with **all four** wall screws: two behind the battery pack and two at the ends of the electronics bay. With only the two behind the pack, a pull at the lid can crack the floor in our simulation. Mount it on the wall beside the AC, never below it, where water may drip. Turn it so that the letters on the lid read upright. The cables then leave downward: let them hang in a loop, so that water drips off instead of running into the case.
 5. Move the flap by hand through its whole way. Nothing may touch. Then switch the AC on and listen for rubbing.
 
 On a window AC, the intake and the outlet are side by side in the front. Tie or tape both clips to the grille there. It has no flap that closes, so leave out the contact.
@@ -242,7 +280,7 @@ The monitor does not watch anything while the pack is out. A second pack avoids 
 
 This repository is meant as a starting point for a company that wants to develop it further.
 
-**Untested so far:** the printed fits and the latch, the radio range beside a steel-backed AC, the real battery life, the limit of 8 °C and the 20 minutes on real ACs, how long the tape holds in cold, damp air, and whether the small magnet closes the contact on different flaps.
+**Untested so far:** the circuit board, the printed fits and the latch, the radio range beside a steel-backed AC, the real battery life, the limit of 8 °C and the 20 minutes on real ACs, how long the tape holds in cold, damp air, and whether the small magnet closes the contact on different flaps.
 
 **What to improve**
 
@@ -250,7 +288,7 @@ This repository is meant as a starting point for a company that wants to develop
 - Add humidity sensors. Part of the cooling goes into drying the air, so temperature alone understates it on humid days.
 - Learn what is normal for each AC, and report a slow decline over weeks.
 - Replace the taped clips with moulded ones for common grilles, and the flap contact with a sensor inside the outlet clip that feels the air move.
-- One circuit board with a proper battery connector, a charger that watches the cell's temperature, and a moulded case of flame-retardant plastic.
+- One circuit board with its own certified radio module, in place of the carrier board and the two bought ones, a charger that watches the cell's temperature, and a moulded case of flame-retardant plastic.
 - A secret key for each unit, set at the factory, encrypted reports and signed updates.
 
 **Standards and approvals to look at**
@@ -271,7 +309,7 @@ This list is a start and not legal advice. A test laboratory can say what applie
 |---|---|
 | [`firmware/ac_monitor`](firmware/ac_monitor) | The program. `ac_monitor.ino` and `ac_logic.h` are about air conditioners. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its pictures in `source` |
+| [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model and its pictures in `source`. The circuit board is in `pcb` |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

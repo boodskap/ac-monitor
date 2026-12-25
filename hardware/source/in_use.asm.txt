@@ -24,7 +24,7 @@ assembly "AC monitor in use" {
   frame hinge_case = place(origin: [261 mm, -8 mm, 224 mm], z: [0, -1, 0], x: [-1, 0, 0])
   joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
   joint cover_on = fixed(pack.home, cover.home, same_way: true)
-  frame radio_at = place(origin: [202 mm, -2.2 mm, 167.8 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  frame radio_at = place(origin: [202 mm, -2.2 mm, 166.2 mm], z: [0, -1, 0], x: [-1, 0, 0])
   joint radio_in = fixed(radio_at, radio.foot)
   joint cell_in = fixed(pack.cell_seat, cell.foot)
   joint charger_in = fixed(pack.board_seat, charger.foot)
