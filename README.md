@@ -18,7 +18,7 @@ The case is 83 × 75 × 24 mm. The probe cables are not drawn.
 - **Warns about weak cooling.** A healthy split AC usually blows out air [more than 8 °C colder](https://www.lg.com/za/support/product-help/CT30004321-1433985001121) than it takes in. If yours stays below that for 20 minutes in a warm room, the receiver warns you.
 - **Shows when the AC runs** and for how long, and the temperature of the room air.
 - **Runs for a long time on one charge.** The battery pack snaps out and charges from any USB-C charger. [More below](#battery).
-- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to Boodskap, or to a LoRaWAN gateway. You can switch later without opening it.
+- **Uses the home receiver or LoRaWAN.** It reports to the [LoRa Receiver](https://github.com/boodskap/lora-receiver), which can pass the readings on to [Boodskap](https://boodskap.io), an IoT platform, or to a LoRaWAN gateway. You can switch later without opening it.
 
 ```mermaid
 flowchart LR
