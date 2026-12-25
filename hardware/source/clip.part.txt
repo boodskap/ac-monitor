@@ -1,0 +1,32 @@
+partdown 3
+part "Probe clip" {
+  material "PETG"
+  color "#5f9ea8"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "ASA"
+  param probe_d = 6 mm in 4..8 mm "Probe tip diameter"
+  param play = 0.4 mm in 0.2..1 mm "Play round the probe"
+  // Middle of the probe, high enough that the air passes under it
+  let axis_z = 12 mm
+  let bore = probe_d + play
+
+  // Foot that is taped down, or tied to the bars of a grille
+  sketch foot_plan on xy { outline = rect(34 mm, 17 mm, corner: 5 mm) }
+  foot = extrude(foot_plan, 2.4 mm)
+  // Narrow post, so that it takes little of the air
+  sketch post_plan on foot.top { post = rect(9 mm, bore + 4.6 mm, corner: 2 mm) }
+  post = extrude(post_plan, axis_z - 2.4 mm)
+  // Open channel that the probe is pressed into from above
+  sketch channel_plan on yz(10 mm) { channel = circle(d: bore, center: [0, axis_z]) }
+  channel = cut(channel_plan, depth: 20 mm)
+  // Way for the cable tie that goes over the probe and holds it down
+  sketch tie_plan on xz(15 mm) { window = rect(4 mm, 2.4 mm, center: [0, 5.4 mm]) }
+  tie_window = cut(tie_plan, depth: 30 mm)
+  // Slots for the cable ties that hold the foot
+  sketch slots_plan on foot.top { slots = repeat(rect(2.4 mm, 9 mm, corner: 1 mm), at: [[-11 mm, 0], [11 mm, 0]]) }
+  foot_slots = cut(slots_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame probe_seat = place(origin: [0, 0, axis_z], z: [1, 0, 0])
+  frame print_bed = place(foot.bottom, at: [0, 0])
+}
