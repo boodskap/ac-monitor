@@ -138,6 +138,8 @@ The board replaces the wiring above. The radio boards are the same bought ones, 
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it. The height of the radio board's sockets and the thickness of both radio boards are our estimates, so measure your kit first.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/ac_monitor_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 It carries the three resistors of the hand wiring, two capacitors for the radio, and a transistor (AO3401A) that is meant to protect the XIAO if the battery is connected the wrong way round. Pin D0 is not joined to the radio board there, so no pin has to be cut. No mains voltage goes on this board.
 
 **To order it**, send [`ac_monitor_gerbers.zip`](hardware/pcb/fabrication/ac_monitor_gerbers.zip) to a board maker: 2 layers, 1.6 mm thick, lead-free finish. The [parts list](hardware/pcb/fabrication/ac_monitor_parts_list.csv) has no shop part numbers, because we could not check them. The [schematic](hardware/pcb/fabrication/ac_monitor_schematic.pdf), the [assembly drawing](hardware/pcb/fabrication/ac_monitor_assembly_drawing.pdf) and the KiCad 9 project are in [`hardware/pcb`](hardware/pcb).
